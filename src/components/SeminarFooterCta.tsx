@@ -88,6 +88,7 @@ export default function SeminarFooterCta({ pathname, variant }: SeminarFooterCta
           href={href}
           ctaLocation="footer"
           seminarType={seminar.type}
+          ctaPosition="article_end"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--primary)', fontWeight: 'bold', textDecoration: 'underline', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}
         >
           {text.linkText} <ArrowRight size={16} style={{ flexShrink: 0 }} />
@@ -138,6 +139,7 @@ export default function SeminarFooterCta({ pathname, variant }: SeminarFooterCta
         href={href}
         ctaLocation="footer"
         seminarType={seminar.type}
+        ctaPosition="article_end"
         className="btn btn-primary"
         style={{
           display: 'inline-flex',

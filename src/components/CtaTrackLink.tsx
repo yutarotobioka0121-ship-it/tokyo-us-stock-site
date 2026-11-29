@@ -5,16 +5,29 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { SeminarType } from '@/lib/seminar-routing';
 
 export type CtaLocation = 'inline' | 'sticky' | 'footer' | 'schedule';
+export type CtaPosition = 'article_mid' | 'article_end';
+export type CtaVariant = 'crash' | 'nisa' | 'default';
 
 /** GA4 にセミナー案内のクリックを送る */
-export function sendCtaClick(ctaLocation: CtaLocation, seminarType: SeminarType) {
+export function sendCtaClick(
+  ctaLocation: CtaLocation,
+  seminarType: SeminarType,
+  options?: { ctaPosition?: CtaPosition; ctaVariant?: CtaVariant }
+) {
   try {
     if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'cta_click', {
+      const params: Record<string, string> = {
         cta_location: ctaLocation,
         seminar_type: seminarType,
         page_path: window.location.pathname,
-      });
+      };
+      if (options?.ctaPosition) {
+        params.cta_position = options.ctaPosition;
+      }
+      if (options?.ctaVariant) {
+        params.cta_variant = options.ctaVariant;
+      }
+      (window as any).gtag('event', 'cta_click', params);
     }
   } catch {
     // 計測の失敗で画面遷移を止めない
@@ -25,15 +38,26 @@ interface CtaTrackLinkProps {
   href: string;
   ctaLocation: CtaLocation;
   seminarType: SeminarType;
+  ctaPosition?: CtaPosition;
+  ctaVariant?: CtaVariant;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
 }
 
 /** クリック時に cta_click を送るリンク */
-export default function CtaTrackLink({ href, ctaLocation, seminarType, className, style, children }: CtaTrackLinkProps) {
+export default function CtaTrackLink({
+  href,
+  ctaLocation,
+  seminarType,
+  ctaPosition,
+  ctaVariant,
+  className,
+  style,
+  children,
+}: CtaTrackLinkProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    sendCtaClick(ctaLocation, seminarType);
+    sendCtaClick(ctaLocation, seminarType, { ctaPosition, ctaVariant });
 
     if (
       typeof window !== 'undefined' &&

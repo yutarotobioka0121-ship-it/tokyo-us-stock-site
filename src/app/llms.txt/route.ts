@@ -1,4 +1,13 @@
-# 東京米国株クラブ (Tokyo US Stock Club) サイト要約
+import { NextResponse } from 'next/server';
+import { unstable_cache } from 'next/cache';
+import { getPosts } from '@/lib/notion';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+const BASE_URL = 'https://www.tokyo-us-stock.com';
+
+const STATIC_LLMS_HEADER = `# 東京米国株クラブ (Tokyo US Stock Club) サイト要約
 
 ## サイトの目的
 東京米国株クラブは、投資初心者向けに「米国株」「新NISA」「S&P500」「高配当ETF」などの長期・積立・分散投資の基礎知識をわかりやすく提供することを目的としたコミュニティおよび情報メディアです。専門用語を極力排除し、知識ゼロからでも安全に資産形成を始められるようサポートしています。
@@ -31,4 +40,61 @@
 - 米国株スクリーニングのやり方: https://www.tokyo-us-stock.com/blog/us-stock-screening-guide
 - 米国株の税金・確定申告 完全ガイド: https://www.tokyo-us-stock.com/blog/us-stock-tax-complete-guide
 - 新NISAのはじめ方: https://www.tokyo-us-stock.com/knowledge/nisa
-- 運営代表者プロフィール: https://www.tokyo-us-stock.com/about
+- 運営代表者プロフィール: https://www.tokyo-us-stock.com/about`;
+
+const getCachedPostsForLlms = unstable_cache(
+  async () => getPosts(),
+  ['llms-txt-posts'],
+  { revalidate: 3600, tags: ['sitemap-posts', 'llms-txt'] }
+);
+
+function extractSlugNumber(slug: string): number {
+  const m = slug.match(/(\d+)(?!.*\d)/);
+  return m ? parseInt(m[1], 10) : Number.MAX_SAFE_INTEGER;
+}
+
+export async function GET() {
+  let metricLines: string[] = [];
+
+  try {
+    const posts = await getCachedPostsForLlms();
+    const valuationPosts = posts
+      .filter((p) => p.slug.startsWith('valuation-metrics-series-'))
+      .sort(
+        (a, b) =>
+          extractSlugNumber(a.slug) - extractSlugNumber(b.slug) ||
+          a.slug.localeCompare(b.slug)
+      );
+    const marketPosts = posts
+      .filter((p) => p.slug.startsWith('market-indicators-series-'))
+      .sort(
+        (a, b) =>
+          extractSlugNumber(a.slug) - extractSlugNumber(b.slug) ||
+          a.slug.localeCompare(b.slug)
+      );
+
+    metricLines = [...valuationPosts, ...marketPosts].map(
+      (p) => `- ${p.title}: ${BASE_URL}/blog/${p.slug}`
+    );
+  } catch (error) {
+    console.error('Failed to generate metrics section for llms.txt:', error);
+  }
+
+  const metricsSection = [
+    '',
+    '## 指標・用語の解説（初心者向け）',
+    '米国株の分析に使う指標や用語を、計算式・目安・使い方の例とともに1記事ずつ解説しています。',
+    ...metricLines,
+    '',
+  ].join('\n');
+
+  const body = `${STATIC_LLMS_HEADER}\n${metricsSection}`;
+
+  return new NextResponse(body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+    },
+  });
+}

@@ -2,7 +2,7 @@ import { getPostBySlug, getPosts } from '@/lib/notion';
 import RelatedPosts from '@/components/RelatedPosts';
 import BeginnerCta from "@/components/BeginnerCta";
 import MetricsSeriesFooter from "@/components/MetricsSeriesFooter";
-import SeminarInlineCta from '@/components/SeminarInlineCta';
+import ArticleMidCta from '@/components/ArticleMidCta';
 import SeminarFooterCta from '@/components/SeminarFooterCta';
 import { Calendar, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
@@ -250,23 +250,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 }
               }
 
-              // インライン案内の挿入位置：2つ目のH2（Notionのheading_2/heading_1）の直前、なければ3つ目の段落の後ろ
+              // 記事途中案内の挿入位置：2つ目のH2（Notionのheading_2/heading_1）の直前（H2が2つ未満の記事には入れない）
               const h2Indices: number[] = [];
-              const paraIndices: number[] = [];
               filteredBlocks.forEach((b: any, idx: number) => {
                 if (idx < minStartIdx) return;
                 if (b.type === 'heading_1' || b.type === 'heading_2') {
                   h2Indices.push(idx);
-                } else if (b.type === 'paragraph') {
-                  paraIndices.push(idx);
                 }
               });
 
               const inlineBeforeIdx = h2Indices.length >= 2 ? h2Indices[1] : -1;
-              const inlineAfterIdx =
-                inlineBeforeIdx === -1 && paraIndices.length > 0
-                  ? paraIndices[Math.min(2, paraIndices.length - 1)]
-                  : -1;
 
               // 末尾案内の挿入位置：本文後半にある免責事項の見出し・段落の直前（見つからなければ本文の最後）
               const halfIdx = Math.floor(filteredBlocks.length / 2);
@@ -394,17 +387,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                   return (
                     <div key={block.id} className="notion-block-wrapper">
-                      {idx === inlineBeforeIdx && <SeminarInlineCta pathname={pathname} />}
+                      {idx === inlineBeforeIdx && <ArticleMidCta title={post.title} slug={slug} />}
                       {idx === disclaimerIdx && <SeminarFooterCta pathname={pathname} variant="notion" />}
                       {renderBlockContent()}
-                      {idx === inlineAfterIdx && <SeminarInlineCta pathname={pathname} />}
                     </div>
                   );
                   })}
 
-                  {inlineBeforeIdx === -1 && inlineAfterIdx === -1 && (
-                    <SeminarInlineCta pathname={pathname} />
-                  )}
                   {disclaimerIdx === -1 && (
                     <SeminarFooterCta pathname={pathname} variant="notion" />
                   )}
