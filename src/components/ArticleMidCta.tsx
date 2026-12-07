@@ -1,11 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import CtaTrackLink from '@/components/CtaTrackLink';
 import type { SeminarType } from '@/lib/seminar-routing';
+import { ONLINE_FREE_NOTICE } from '@/lib/seminar-fee';
+
+export { ONLINE_FREE_NOTICE };
 
 export type ArticleMidCtaVariant = 'crash' | 'nisa' | 'default';
-
-/** オンライン参加費の案内文言（参加費ルール変更時に1か所で更新できるよう定数化） */
-export const ONLINE_FREE_NOTICE = 'オンラインは無料です。';
 
 interface VariantConfig {
   variant: ArticleMidCtaVariant;

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { getSessions } from '@/lib/microcms';
 import { formatSessionDate, formatSessionTime, isPaidOfflineSession, isSessionDeadlinePassed } from '@/lib/utils';
+import { OFFLINE_MAIL_FEE_SECTION, SEMINAR_CANCEL_GUIDANCE } from '@/lib/seminar-fee';
 import { addCustomerToNotion } from '@/lib/notion';
 import {
   checkRateLimit,
@@ -9,8 +10,6 @@ import {
   sanitizeMultiLine,
   isValidEmail,
 } from '@/lib/rate-limit';
-
-const ALLOWED_PAYMENT_METHODS = ['事前振込', 'PayPay', '当日現地払い'] as const;
 
 export async function POST(request: Request) {
   try {
@@ -30,22 +29,11 @@ export async function POST(request: Request) {
     const email = sanitizeSingleLine(data.email, 254);
     const phone = sanitizeSingleLine(data.phone, 30);
     const sessionId = sanitizeSingleLine(data.event, 300);
-    const paymentMethod = sanitizeSingleLine(data.paymentMethod, 30);
     const message = sanitizeMultiLine(data.message, 5000);
 
     if (!name || !isValidEmail(email) || !sessionId) {
       return NextResponse.json(
         { error: 'Invalid input' },
-        { status: 400 }
-      );
-    }
-
-    if (
-      paymentMethod &&
-      !(ALLOWED_PAYMENT_METHODS as readonly string[]).includes(paymentMethod)
-    ) {
-      return NextResponse.json(
-        { error: 'Invalid payment method' },
         { status: 400 }
       );
     }
@@ -94,28 +82,14 @@ URL: https://us06web.zoom.us/j/9612252694?pwd=SWp5MGxTUm1SVmhTcjVWVnlqY3BQdz09&o
 ※参加はカメラOn、ミュート解除できる環境でご参加ください。
 `;
       } else if (isPaidOfflineSession(session)) {
-        if (!(ALLOWED_PAYMENT_METHODS as readonly string[]).includes(paymentMethod)) {
-          return NextResponse.json(
-            { error: 'Invalid payment method' },
-            { status: 400 }
-          );
-        }
-        const paymentNotice =
-          paymentMethod === '事前振込' || paymentMethod === 'PayPay'
-            ? '\n※事前振込・PayPayの場合のお支払い先は、追って運営からのご案内メールでお知らせします。'
-            : '';
         sessionDetails = `
 ■開催場所
 ${session.location || '都内近郊'}
 
-■参加費
-1,000円（ご自身の飲食代は別途ご負担ください）
-
-■お支払い方法
-${paymentMethod}${paymentNotice}
+${OFFLINE_MAIL_FEE_SECTION}
 
 ■キャンセルについて
-キャンセルされる場合は、このメールへの返信でご連絡ください。事前にお支払いいただいた参加費は返金いたします。
+${SEMINAR_CANCEL_GUIDANCE}
 `;
       } else {
         sessionDetails = `
@@ -130,7 +104,6 @@ ${session.location || '都内近郊'}
     }
 
     const isOfflineSession = Boolean(session && isPaidOfflineSession(session));
-    const adminPaymentLine = isOfflineSession && paymentMethod ? `\nお支払い方法：${paymentMethod}` : '';
 
     let notionType = '米国株セミナー';
     if (isConsultation) {
@@ -143,7 +116,6 @@ ${session.location || '都内近郊'}
 
     const notionMessageParts: string[] = [];
     if (phone) notionMessageParts.push(`【電話番号】${phone}`);
-    if (isOfflineSession && paymentMethod) notionMessageParts.push(`【お支払い方法】${paymentMethod}`);
     if (message) notionMessageParts.push(message);
 
     // Notionへ顧客データを登録
@@ -312,7 +284,7 @@ ${message || '（記入なし）'}
 電話番号：${phone || '未入力'}
 
 ■お申し込み内容・希望詳細
-${eventString}${adminPaymentLine}
+${eventString}
 
 ■詳細・メッセージ
 ${message || '（記入なし）'}
@@ -339,7 +311,7 @@ ${message || '（記入なし）'}
 以下の内容で米国株投資セミナーへの新規お申し込みがありました。
 
 ■お申し込み内容
-希望日程・形式：${eventString}${adminPaymentLine}
+希望日程・形式：${eventString}
 
 ■お客様情報
 お名前：${name} 様

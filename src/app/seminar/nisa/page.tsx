@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, MapPin, MessageCircle, HelpCircle, Users, Target, BookOpen, Coffee, Zap, PieChart, ShieldCheck, ArrowLeft, TrendingUp, Monitor } from "lucide-react";
 import { getSessions } from "@/lib/microcms";
-import { formatSessionDate, buildEventSchedule, formatSessionTime, formatSessionTimeRange, formatFeeDisplay, getSessionStartDateTime, isSessionDeadlinePassed, getSessionFeeDisplay, getSessionPriceValue, getSessionDeadlineDateTime, formatJstIsoString } from "@/lib/utils";
+import { formatSessionDate, buildEventSchedule, formatSessionTime, formatSessionTimeRange, formatFeeDisplay, getSessionStartDateTime, isSessionDeadlinePassed, getSessionPriceValue, getSessionDeadlineDateTime, formatJstIsoString } from "@/lib/utils";
+import { getScheduleFeeDisplay, SEMINAR_ABOUT_FEE_TEXT, SEMINAR_CANCEL_GUIDANCE, SEMINAR_FAQ_PAYMENT_QUESTION, SEMINAR_FAQ_PAYMENT_ANSWER } from "@/lib/seminar-fee";
 import NisaApplyForm from "@/components/NisaApplyForm";
 import SeminarScheduleList, { type ScheduleCardItem } from "@/components/SeminarScheduleList";
 
@@ -168,7 +169,7 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
         name: '参加費はいくらですか？',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '対面開催は1,000円、オンライン（Zoom）開催は無料です。対面の場合、ご自身の飲食代は別途ご負担ください。お支払いは「事前振込」「PayPay」「当日現地払い」からお選びいただけます。お支払い先は、お申し込み後のご案内メールでお知らせします。キャンセルされる場合、事前にお支払いいただいた参加費は返金いたします。',
+          text: `対面開催は1,000円（当日、会場でお支払いください。飲食代は各自でお願いします）、オンライン（Zoom）開催は無料です。${SEMINAR_CANCEL_GUIDANCE}`,
         },
       },
       {
@@ -195,6 +196,14 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
           text: 'はい、お友達やご家族との参加も大歓迎です。お申し込み時に同伴者様の人数をお知らせください。',
         },
       },
+      {
+        '@type': 'Question',
+        name: SEMINAR_FAQ_PAYMENT_QUESTION,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: SEMINAR_FAQ_PAYMENT_ANSWER,
+        },
+      },
     ],
   };
 
@@ -219,7 +228,7 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
         formattedTime: formatSessionTimeRange(session.time || session.date),
         isOnline,
         locationLabel: isOnline ? 'Zoom (URL別途案内)' : `${session.location || '都内近郊'}`,
-        feeDisplay: getSessionFeeDisplay(session),
+        feeDisplay: getScheduleFeeDisplay(session),
         isPast,
         isFull,
         isEnded,
@@ -454,7 +463,8 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
               📌 このセミナーについて
             </h2>
             <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem', color: 'var(--text-main)', fontSize: '1rem', lineHeight: '1.8', margin: 0 }}>
-              <li>東京米国株クラブのNISA初心者セミナーは、新NISAをこれから始める方向けの少人数制の勉強会です（対面1,000円／オンライン無料）。</li>
+              <li>東京米国株クラブのNISA初心者セミナーは、新NISAをこれから始める方向けの少人数制の勉強会です。</li>
+              <li>{SEMINAR_ABOUT_FEE_TEXT}</li>
               <li>会場は東京都内・神奈川県内のカフェと、オンライン（Zoom）です。</li>
               <li>対面の会場：駅近くの落ち着いたカフェ（詳しい場所は、お申し込み後にメールでお知らせします）</li>
               <li>オンラインの会場：Zoomウェビナー（お申し込み後に、入室用のURLをお送りします）</li>

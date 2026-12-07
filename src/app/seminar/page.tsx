@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, MapPin, MessageCircle, HelpCircle, Users, Target, BookOpen, Coffee, Zap, PieChart, ShieldCheck, Monitor } from "lucide-react";
 import { getSessions } from "@/lib/microcms";
-import { formatSessionDate, buildEventSchedule, formatSessionTime, formatSessionTimeRange, formatFeeDisplay, getSessionStartDateTime, isSessionDeadlinePassed, getSessionFeeDisplay, getSessionPriceValue, getSessionDeadlineDateTime, formatJstIsoString } from "@/lib/utils";
+import { formatSessionDate, buildEventSchedule, formatSessionTime, formatSessionTimeRange, formatFeeDisplay, getSessionStartDateTime, isSessionDeadlinePassed, getSessionPriceValue, getSessionDeadlineDateTime, formatJstIsoString } from "@/lib/utils";
+import { getScheduleFeeDisplay, SEMINAR_ABOUT_FEE_TEXT, SEMINAR_CANCEL_GUIDANCE, SEMINAR_FAQ_PAYMENT_QUESTION, SEMINAR_FAQ_PAYMENT_ANSWER } from "@/lib/seminar-fee";
 import ApplyForm from "@/components/ApplyForm";
 import SeminarScheduleList, { type ScheduleCardItem } from "@/components/SeminarScheduleList";
 
@@ -160,7 +161,7 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
       {
         '@type': 'Question',
         name: '参加費はいくらですか？',
-        acceptedAnswer: { '@type': 'Answer', text: '対面開催は1,000円、オンライン（Zoom）開催は無料です。対面の場合、ご自身の飲食代は別途ご負担ください。お支払いは「事前振込」「PayPay」「当日現地払い」からお選びいただけます。お支払い先は、お申し込み後のご案内メールでお知らせします。キャンセルされる場合、事前にお支払いいただいた参加費は返金いたします。' }
+        acceptedAnswer: { '@type': 'Answer', text: '対面開催は1,000円（当日、会場でお支払いください。飲食代は各自でお願いします）、オンライン（Zoom）開催は無料です。' }
       },
       {
         '@type': 'Question',
@@ -170,12 +171,17 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
       {
         '@type': 'Question',
         name: '当日キャンセルや日程変更は可能ですか？',
-        acceptedAnswer: { '@type': 'Answer', text: 'はい、可能です。分かり次第、メールにてご連絡をお願いいたします。' }
+        acceptedAnswer: { '@type': 'Answer', text: `はい、可能です。${SEMINAR_CANCEL_GUIDANCE}` }
       },
       {
         '@type': 'Question',
         name: '一人で参加しても大丈夫ですか？',
         acceptedAnswer: { '@type': 'Answer', text: '参加者のほとんどがお一人でのご参加です。少人数制でリラックスした雰囲気ですのでご安心ください。' }
+      },
+      {
+        '@type': 'Question',
+        name: SEMINAR_FAQ_PAYMENT_QUESTION,
+        acceptedAnswer: { '@type': 'Answer', text: SEMINAR_FAQ_PAYMENT_ANSWER }
       }
     ]
   };
@@ -201,7 +207,7 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
         formattedTime: formatSessionTimeRange(session.time || session.date),
         isOnline,
         locationLabel: isOnline ? 'Zoom (URL別途案内)' : `${session.location || '都内近郊'}`,
-        feeDisplay: getSessionFeeDisplay(session),
+        feeDisplay: getScheduleFeeDisplay(session),
         isPast,
         isFull,
         isEnded,
@@ -373,7 +379,8 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
               📌 このセミナーについて
             </h2>
             <ul style={{ listStyleType: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--text-main)', fontSize: '0.95rem', lineHeight: '1.8' }}>
-              <li>・東京米国株クラブの米国株セミナーは、投資初心者向けの少人数制の勉強会です（対面1,000円／オンライン無料）。</li>
+              <li>・東京米国株クラブの米国株セミナーは、投資初心者向けの少人数制の勉強会です。</li>
+              <li>・{SEMINAR_ABOUT_FEE_TEXT}</li>
               <li>・会場は東京都内・神奈川県内のカフェと、オンライン（Zoom）です。</li>
               <li>・定員は1回4名までの少人数制で、所要時間は約1時間です。</li>
               <li>・米国株・S&P500・新NISAを使った長期・積立・分散投資の基礎を学べます。</li>
@@ -396,7 +403,7 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
                     <td style={{ padding: '0.8rem', border: '1px solid var(--border)', fontWeight: '700', whiteSpace: 'nowrap' }}>対面</td>
                     <td style={{ padding: '0.8rem', border: '1px solid var(--border)', textAlign: 'left' }}>駅近くの落ち着いたカフェ（詳しい場所は、お申し込み後にメールでお知らせします）</td>
                     <td style={{ padding: '0.8rem', border: '1px solid var(--border)', whiteSpace: 'nowrap' }}>4名</td>
-                    <td style={{ padding: '0.8rem', border: '1px solid var(--border)', whiteSpace: 'nowrap' }}>1,000円（ご自身の飲食代は別）</td>
+                    <td style={{ padding: '0.8rem', border: '1px solid var(--border)' }}>1,000円（当日、会場でお支払い／飲食代は各自）</td>
                   </tr>
                   <tr>
                     <td style={{ padding: '0.8rem', border: '1px solid var(--border)', fontWeight: '700', whiteSpace: 'nowrap' }}>オンライン</td>
