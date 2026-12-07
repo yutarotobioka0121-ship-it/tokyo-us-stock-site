@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { getSessions } from '@/lib/microcms';
 import { formatSessionDate, formatSessionTime, isPaidOfflineSession, isSessionDeadlinePassed } from '@/lib/utils';
-import { OFFLINE_MAIL_FEE_SECTION, SEMINAR_CANCEL_GUIDANCE } from '@/lib/seminar-fee';
+import { OFFLINE_MAIL_FEE_SECTION, formatOfflineVenueForMail } from '@/lib/seminar-fee';
 import { addCustomerToNotion } from '@/lib/notion';
 import {
   checkRateLimit,
@@ -81,16 +81,6 @@ URL: https://us06web.zoom.us/j/9612252694?pwd=SWp5MGxTUm1SVmhTcjVWVnlqY3BQdz09&o
 
 ※参加はカメラOn、ミュート解除できる環境でご参加ください。
 `;
-      } else if (isPaidOfflineSession(session)) {
-        sessionDetails = `
-■開催場所
-${session.location || '都内近郊'}
-
-${OFFLINE_MAIL_FEE_SECTION}
-
-■キャンセルについて
-${SEMINAR_CANCEL_GUIDANCE}
-`;
       } else {
         sessionDetails = `
 ■開催場所
@@ -104,6 +94,8 @@ ${session.location || '都内近郊'}
     }
 
     const isOfflineSession = Boolean(session && isPaidOfflineSession(session));
+    const offlineVenue = session ? formatOfflineVenueForMail(session.location) : '都内近郊のカフェ';
+    const offlineSeminarLabel = isNisa ? 'NISA初心者セミナー' : '米国株投資セミナー';
 
     let notionType = '米国株セミナー';
     if (isConsultation) {
@@ -172,7 +164,57 @@ ${message || '（なし）'}
 東京米国株クラブ 運営
 公式サイト: https://www.tokyo-us-stock.com
 --------------------------------------------------
-` : isNisa ? `
+` : isCfg ? `
+${name} 様
+
+東京米国株クラブの「キャッシュフローゲーム会」にお申し込みいただき、誠にありがとうございます。
+ご入力いただいたお申し込み内容を受け付けいたしました。
+
+追って運営より、開催場所など詳細なご案内メールをお送りいたします。
+
+■ご送信いただいたお申し込み内容
+日程・詳細：${eventString}
+
+■事前にいただいたご質問・メッセージ
+${message || '（なし）'}
+
+■今後の流れ
+1. ご希望日程を確認し、運営より詳細（会場へのアクセス等）の案内メールを送信いたします。
+2. 当日、会場にてお会いしましょう！
+
+しばらくお待ちくださいますようお願い申し上げます。
+
+--------------------------------------------------
+東京米国株クラブ 運営
+公式サイト: https://www.tokyo-us-stock.com
+--------------------------------------------------
+` : isOfflineSession ? `${name} 様
+
+東京米国株クラブの「${offlineSeminarLabel}」にお申し込みいただき、誠にありがとうございます。
+ご入力いただいたお申し込み内容を受け付けいたしました。
+
+■ご送信いただいたお申し込み内容
+セミナー：${eventString}
+
+■開催場所
+${offlineVenue}
+※お店の名前・住所・地図は、開催日の前日までに運営からメールでお送りします。
+
+${OFFLINE_MAIL_FEE_SECTION}
+
+■キャンセルについて
+キャンセルや変更は、このメールへの返信でお知らせください。
+
+■当日について
+お店に着きましたら、ご案内メールに記載の連絡先までご連絡ください。
+
+皆様にお会いできるのを楽しみにしております。
+どうぞよろしくお願いいたします。
+
+--------------------------------------------------
+東京米国株クラブ 運営
+公式サイト: https://www.tokyo-us-stock.com
+--------------------------------------------------` : isNisa ? `
 ${name} 様
 
 東京米国株クラブの「NISA初心者セミナー」にお申し込みいただき、誠にありがとうございます。
@@ -200,30 +242,6 @@ ${session ? (isZoom ? `1. 当日は開始5分前を目安に上記のZoomリン�
 東京米国株クラブ 運営
 公式サイト: https://www.tokyo-us-stock.com
 --------------------------------------------------
-` : isCfg ? `
-${name} 様
-
-東京米国株クラブの「キャッシュフローゲーム会」にお申し込みいただき、誠にありがとうございます。
-ご入力いただいたお申し込み内容を受け付けいたしました。
-
-追って運営より、開催場所など詳細なご案内メールをお送りいたします。
-
-■ご送信いただいたお申し込み内容
-日程・詳細：${eventString}
-
-■事前にいただいたご質問・メッセージ
-${message || '（なし）'}
-
-■今後の流れ
-1. ご希望日程を確認し、運営より詳細（会場へのアクセス等）の案内メールを送信いたします。
-2. 当日、会場にてお会いしましょう！
-
-しばらくお待ちくださいますようお願い申し上げます。
-
---------------------------------------------------
-東京米国株クラブ 運営
-公式サイト: https://www.tokyo-us-stock.com
---------------------------------------------------
 ` : `
 ${name} 様
 
@@ -237,7 +255,8 @@ ${isZoom ? '' : `
 ${sessionDetails}
 
 ■注意事項
-${isOfflineSession ? '' : '・キャンセルや変更のご連絡は、このメールへの返信にてお知らせください。\n'}・当日は開始5分前を目安にお集まり（または入室）ください。
+・キャンセルや変更のご連絡は、このメールへの返信にてお知らせください。
+・当日は開始5分前を目安にお集まり（または入室）ください。
 
 皆様にお会いできるのを楽しみにしております。
 どうぞよろしくお願いいたします。
