@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Users, TrendingUp, Heart, BookOp
 import { Metadata } from "next";
 import { getPosts } from "@/lib/notion";
 import BlogPreviewSection from "@/components/BlogPreviewSection";
-import HomeFAQ from "@/components/HomeFAQ";
 
 export const revalidate = 3600;
 
@@ -48,45 +47,8 @@ export default async function Home() {
     latestPosts = [];
   }
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: '米国株の始め方がわかりません。何から始めればいいですか？',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '初心者に米国株のおすすめ銘柄・商品を教えてください',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '投資初心者には、米国の優良企業500社に分散投資できる「S&P500連動インデックスファンド」が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で購入すれば利益に対する税金が永久にゼロになります。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'NISAで米国株・S&P500に投資できますか？',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。',
-        },
-      },
-    ],
-  };
-
   return (
     <div className="home-page" style={{ overflowWrap: 'break-word' }}>
-      {/* JSON-LD FAQPage Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
       {/* Hero Section */}
       <section className="hero">
         <div className="container">
@@ -103,9 +65,6 @@ export default async function Home() {
               </p>
 
               <div className="hero-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <Link href="/seminar" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                  セミナーの詳細を見る <ArrowRight size={20} />
-                </Link>
                 <Link href="/about" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                   当クラブについて
                 </Link>
@@ -208,7 +167,7 @@ export default async function Home() {
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span className="featured-tag">選べる学び方・ご相談</span>
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.6rem, 4.5vw, 2.5rem)', color: 'var(--primary-dark)', lineHeight: '1.3', fontWeight: '900', margin: '0.5rem 0 1rem 0' }}>
-              東京開催のセミナー ＆ 個別相談コース
+              東京開催のセミナー
             </h2>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(0.95rem, 2vw, 1.1rem)', color: 'var(--text-muted)', lineHeight: '1.8', maxWidth: '750px', margin: '0 auto' }}>
               ご自身の目的やご都合に合わせて、4つのスタイルからお選びいただけます。<br className="sp-hide" />
@@ -298,33 +257,6 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* カラム4: 個別相談受付 */}
-            <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '24px', background: 'white', border: '1px solid rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', overflow: 'hidden' }}>
-              <div>
-                <div style={{ position: 'relative', width: '100%', height: '180px', borderRadius: '16px', overflow: 'hidden', marginBottom: '1.2rem' }}>
-                  <Image
-                    src="/consultation.jpg"
-                    alt="対面での個別投資相談・カウンセリングの様子"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    style={{ objectFit: 'cover' }}
-                  />
-                </div>
-                <span className="featured-tag" style={{ margin: '0 0 0.8rem 0' }}>マンツーマン対応</span>
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', fontWeight: '900', color: 'var(--primary-dark)', marginBottom: '0.8rem', lineHeight: '1.4' }}>
-                  個別相談受付
-                </h3>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', color: 'var(--text-main)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                  「他の参加者を気にせず自分のペースでじっくり質問したい」「自分に合った投資の進め方や学習計画をマンツーマンで相談したい」という方のための1対1個別相談枠です。
-                </p>
-              </div>
-              <div style={{ marginTop: 'auto', paddingTop: '1rem' }}>
-                <Link href="/seminar/consultation" className="btn btn-outline" style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.85rem 1.5rem', borderRadius: '30px', fontWeight: '800', textDecoration: 'none', fontSize: '0.95rem' }}>
-                  個別相談を申し込む <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
@@ -388,8 +320,18 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* タスク1: FAQ Section - ページ末尾（フッター直前・CTAボタンの後） */}
-      <HomeFAQ />
+      {/* /knowledge への案内リンク */}
+      <section style={{ background: 'var(--bg-warm)', padding: '1.5rem 0', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0, lineHeight: '1.7' }}>
+            米国株・NISAの基礎知識は
+            <Link href="/knowledge" style={{ color: 'var(--primary)', textDecoration: 'underline', fontWeight: '700' }}>
+              「米国株とは」ページ
+            </Link>
+            で解説しています
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

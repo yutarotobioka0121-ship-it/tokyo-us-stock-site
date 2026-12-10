@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, TrendingUp, Layers, HelpCircle, DollarSign, Award, Globe, Building, Clock, Coins, BookOpen } from 'lucide-react';
-import Script from 'next/script';
 import SeminarInlineCta from '@/components/SeminarInlineCta';
 import CtaTrackLink from '@/components/CtaTrackLink';
 
@@ -80,12 +79,36 @@ export default function KnowledgePage() {
           text: '初心者にはS&P500連動インデックスファンドへの積立投資が最もおすすめです。eMAXIS Slim 米国株式（S&P500）を新NISAのつみたて投資枠で毎月積立購入するだけで、米国優良企業500社に自動的に分散投資できます。',
         },
       },
+      {
+        '@type': 'Question',
+        name: '米国株の始め方がわかりません。何から始めればいいですか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '初心者に米国株のおすすめ銘柄・商品を教えてください',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '投資初心者には、米国の優良企業500社に分散投資できる「S&P500連動インデックスファンド」が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で購入すれば利益に対する税金が永久にゼロになります。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'NISAで米国株・S&P500に投資できますか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。',
+        },
+      },
     ],
   };
 
   return (
     <div className="knowledge-page" style={{ overflowWrap: 'break-word', paddingBottom: '4rem' }}>
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -415,6 +438,58 @@ export default function KnowledgePage() {
               <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
                 A: 初心者には個別株よりもS&P500連動インデックスファンドへの積立投資が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で毎月一定額を積立購入するだけで、米国の優良企業500社に自動的に分散投資できます。
               </p>
+            </div>
+          </div>
+
+          {/* 見出し2: 米国株投資についてよくある質問（トップページより移行） */}
+          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.4rem, 4vw, 1.8rem)', fontWeight: '900', color: 'var(--primary-dark)', borderBottom: '3px solid var(--primary)', paddingBottom: '0.8rem', marginTop: '4.5rem', marginBottom: '2.5rem' }}>
+            米国株投資についてよくある質問
+          </h2>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '4rem' }}>
+            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
+                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
+                  米国株の始め方がわかりません。何から始めればいいですか？
+                </h3>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
+                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
+                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
+                  米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。
+                </p>
+              </div>
+            </div>
+
+            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
+                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
+                  初心者に米国株のおすすめ銘柄・商品を教えてください
+                </h3>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
+                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
+                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
+                  投資初心者には、米国の優良企業500社に分散投資できる「S&P500連動インデックスファンド」が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で購入すれば利益に対する税金が永久にゼロになります。
+                </p>
+              </div>
+            </div>
+
+            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
+                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
+                  NISAで米国株・S&P500に投資できますか？
+                </h3>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
+                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
+                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
+                  はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。
+                </p>
+              </div>
             </div>
           </div>
 

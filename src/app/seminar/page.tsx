@@ -255,11 +255,11 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
         </div>
       </section>
 
-      {/* Main Content Sections (2. 日程 -> 3. こんな方におすすめ -> 4. 学べること -> 5. 当日の流れ -> 6. 講師について) */}
+      {/* Main Content Sections (1. 日程 -> 2. 講師について -> 3. 当日の流れ -> 4. こんな方におすすめ) */}
       <section style={{ background: 'white', padding: '2.5rem 0 3rem 0' }}>
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
 
-          {/* 2. 開催スケジュール */}
+          {/* 1. 開催スケジュール */}
           <div id="schedule">
             <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>開催スケジュール</h2>
             <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.25rem', lineHeight: '1.8' }}>現在募集中の米国株セミナーの日程は以下の通りです。</p>
@@ -271,53 +271,7 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
             />
           </div>
 
-          {/* 3. こんな方におすすめ */}
-          <div>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>こんな方におすすめ</h2>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>投資を基礎から学びたい方や、将来のお金の不安を解消したい方に最適なセミナーです。</p>
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
-              <ul style={{ listStyleType: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.8' }}>
-                <li>・株投資や新NISAについて一から分かりやすく学びたい方</li>
-                <li>・将来に備え、働かなくても困らない堅実な資産・収入源をつくりたい方</li>
-                <li>・最近の物価高・インフレに対して不安を感じている方</li>
-                <li>・投資の基礎をしっかり身につけて、ギャンブルではない堅実な資産形成をしたい方</li>
-                <li>・自分のやりたい夢やライフプランを実現するための不労所得を育てたい方</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* 4. このセミナーで学べること */}
-          <div>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>このセミナーで学べること</h2>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>知識ゼロから安全に始められる米国株・新NISAの長期投資の基礎をわかりやすく解説します。</p>
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
-              <ul style={{ listStyleType: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem', color: 'var(--text-muted)', fontSize: '1rem', lineHeight: '1.8' }}>
-                <li><strong style={{ color: 'var(--text-main)' }}>第1章：</strong> なぜ今「米国株」なのか？他の投資との決定的な違い</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第2章：</strong> 買ってはいけない「罠銘柄」の特徴と見分け方</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第3章：</strong> 初心者に最適なインデックスファンドの選び方</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第4章：</strong> 複利の魔法 — 時間を味方につけて資産を育てるシミュレーション</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第5章：</strong> ドルコスト平均法の実践と賢い活用方法</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第6章：</strong> おすすめ証券口座の比較と新NISA制度の満額活用ロードマップ</li>
-                <li><strong style={{ color: 'var(--text-main)' }}>第7章：</strong> 相場の暴落にも一喜一憂しない、一生モノの投資マインドセット</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* 5. 当日の流れ */}
-          <div>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>当日の流れ</h2>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>自己紹介から始まり、投資の基本マインドから実践までステップバイステップで学びます。</p>
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
-              <ol style={{ paddingLeft: '1.2rem', margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', lineHeight: '1.8' }}>
-                <li>自己紹介</li>
-                <li>投資の基本マインドセット</li>
-                <li>米国株のメリット・デメリット</li>
-                <li>質疑応答・シェアリング</li>
-              </ol>
-            </div>
-          </div>
-
-          {/* 6. 講師について */}
+          {/* 2. 講師について */}
           <div>
             <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>講師について</h2>
             <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>5年で1300%以上の実績を持つ現役投資家が、実体験をもとにわかりやすくお伝えします。</p>
@@ -349,6 +303,35 @@ export default async function SeminarPage({ searchParams }: { searchParams?: Pro
                 <li>・2026年7月、経済的自立とセミリタイアを両立する「サイドFIRE」を達成</li>
                 <li>・時間的・経済的なゆとりを生み出す堅実な資産形成スタイルを確立</li>
                 <li>・「投資で痛い思いをする人を一人でも減らしたい」との想いから初心者向けに発信中</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* 3. 当日の流れ */}
+          <div>
+            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>当日の流れ</h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>自己紹介から始まり、投資の基本マインドから実践までステップバイステップで学びます。</p>
+            <div className="glass-card" style={{ padding: '1.5rem' }}>
+              <ol style={{ paddingLeft: '1.2rem', margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', lineHeight: '1.8' }}>
+                <li>自己紹介</li>
+                <li>投資の基本マインドセット</li>
+                <li>米国株のメリット・デメリット</li>
+                <li>質疑応答・シェアリング</li>
+              </ol>
+            </div>
+          </div>
+
+          {/* 4. こんな方におすすめ */}
+          <div>
+            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '0.8rem', paddingLeft: '0.8rem', borderLeft: '5px solid var(--primary)' }}>こんな方におすすめ</h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: '1.8' }}>投資を基礎から学びたい方や、将来のお金の不安を解消したい方に最適なセミナーです。</p>
+            <div className="glass-card" style={{ padding: '1.5rem' }}>
+              <ul style={{ listStyleType: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.8' }}>
+                <li>・株投資や新NISAについて一から分かりやすく学びたい方</li>
+                <li>・将来に備え、働かなくても困らない堅実な資産・収入源をつくりたい方</li>
+                <li>・最近の物価高・インフレに対して不安を感じている方</li>
+                <li>・投資の基礎をしっかり身につけて、ギャンブルではない堅実な資産形成をしたい方</li>
+                <li>・自分のやりたい夢やライフプランを実現するための不労所得を育てたい方</li>
               </ul>
             </div>
           </div>

@@ -293,85 +293,8 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
         </div>
       </section>
 
-      {/* 3. こんな方におすすめ（＋イベント詳細の共感文） */}
-      <section style={{ background: 'white', padding: '2.5rem 0' }}>
-        <div className="container" style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-          <div className="glass-card" style={{ padding: '2rem', borderRadius: '16px', background: 'var(--bg-warm)', border: '1px solid rgba(0,0,0,0.06)' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Target size={20} color="var(--primary)" /> こんな方におすすめ
-            </h2>
-            <ul style={{ listStyleType: 'none', paddingLeft: 0, color: 'var(--text-main)', fontSize: '1rem', lineHeight: '2', margin: 0, fontWeight: '600' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> 投資で失敗したことがある方</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> NISAについて知りたい方</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> 資産運用を考えている方</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> これから投資を始める方</li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--primary-dark)', margin: '0 0 1.25rem 0', paddingLeft: '0.5rem', borderLeft: '4px solid var(--primary)' }}>イベント詳細</h2>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '1.25rem' }}>
-              投資に興味があるけど何からしたらいいかわからない方や、そもそも今始めるべきなのかわからない方。投資よりも貯金の方が安全なのでは？と思う方。<br />
-              投資に興味を持ち、一歩踏み出したい方々に向けて、初心者向けのNISA勉強会を開催しています。
-            </p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '1.25rem' }}>
-              SNS等で詐欺まがいやぼったくり投資商品を勧められないためにもここで学んでみてはどうでしょうか。
-            </p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', margin: 0 }}>
-              この勉強会では、NISAの基礎についてお話しします。経済や投資に関する知識がない方でも安心して参加できる内容となっております。安心してご参加ください。<br />
-              参加者も20代や30代の方が多く、お一人様や初参加の方のご応募がほとんどです。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. 学べること（Course Details） & 5. 講座内容（当日の流れ相当） */}
-      <section style={{ background: 'white', padding: '0 0 3rem 0' }}>
-        <div className="container" style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div className="glass-card" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.2rem', borderBottom: '2px solid var(--primary-light)', paddingBottom: '0.4rem', display: 'inline-block' }}>【NISAセミナーで学べること】</h3>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
-              <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                <CheckCircle2 color="var(--primary)" size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span><strong>新NISA制度の全体像</strong>：「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の違いと賢い使い分け。</span>
-              </li>
-              <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                <CheckCircle2 color="var(--primary)" size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span><strong>証券口座の比較＆開設</strong>：SBI証券・楽天証券などのネット証券の選び方と非課税口座の開設手順。</span>
-              </li>
-              <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                <CheckCircle2 color="var(--primary)" size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span><strong>長期積立のコツ</strong>：S&P500や全米株式など、非課税メリットを最大化するリスク分散の組み方。</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="glass-card" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.2rem', borderBottom: '2px solid var(--primary-light)', paddingBottom: '0.4rem', display: 'inline-block' }}>【当クラブの安心の約束】</h3>
-            <p style={{ lineHeight: '1.8', color: 'var(--text-main)' }}>
-              特定の商品や金融サービスの強引な勧誘、高額セミナーの販売などは一切行いません。投資初心者の方が知識を付け、安全に第一歩を踏み出せるよう、中立な立場から分かりやすく解説いたします。
-            </p>
-          </div>
-
-          {/* 5. 講座内容（当日の流れ相当） */}
-          <div className="glass-card" style={{ padding: '2rem', borderRadius: '16px', background: 'var(--bg-warm)', border: '1px solid rgba(0,0,0,0.06)' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <BookOpen size={20} color="var(--primary)" /> 講座内容
-            </h3>
-            <ol style={{ paddingLeft: '1.2rem', color: 'var(--text-main)', fontSize: '1rem', lineHeight: '2', margin: 0, fontWeight: '600' }}>
-              <li>自己紹介</li>
-              <li>NISAとは？</li>
-              <li>貯金よりも安全？</li>
-              <li>何にどのように投資したら良い？</li>
-              <li>投資と回収のシミュレーション</li>
-              <li>感想の共有</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. PR Section: 現役投資家から直接学べる（講師について相当） */}
-      <section style={{ background: 'white', padding: '0 0 3.5rem 0', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+      {/* 2. 講師（PR Section: 現役投資家から直接学べる） */}
+      <section style={{ background: 'white', padding: '2.5rem 0', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
 
           {/* キャッチコピー */}
@@ -431,6 +354,61 @@ export default async function NisaSeminarPage({ searchParams }: { searchParams?:
             ※ 投資に関する最終的な判断はご自身でお願いいたします。当セミナーは金融商品の勧誘を目的としておりません。
           </p>
 
+        </div>
+      </section>
+
+      {/* 3. イベント詳細（共感文・安心の約束・講座内容） & 4. こんな方におすすめ */}
+      <section style={{ background: 'white', padding: '2.5rem 0 3rem 0' }}>
+        <div className="container" style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--primary-dark)', margin: '0 0 1.25rem 0', paddingLeft: '0.5rem', borderLeft: '4px solid var(--primary)' }}>イベント詳細</h2>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '1.25rem' }}>
+              投資に興味があるけど何からしたらいいかわからない方や、そもそも今始めるべきなのかわからない方。投資よりも貯金の方が安全なのでは？と思う方。<br />
+              投資に興味を持ち、一歩踏み出したい方々に向けて、初心者向けのNISA勉強会を開催しています。
+            </p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '1.25rem' }}>
+              SNS等で詐欺まがいやぼったくり投資商品を勧められないためにもここで学んでみてはどうでしょうか。
+            </p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.8', margin: 0 }}>
+              この勉強会では、NISAの基礎についてお話しします。経済や投資に関する知識がない方でも安心して参加できる内容となっております。安心してご参加ください。<br />
+              参加者も20代や30代の方が多く、お一人様や初参加の方のご応募がほとんどです。
+            </p>
+          </div>
+
+          <div className="glass-card" style={{ padding: '2rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.2rem', borderBottom: '2px solid var(--primary-light)', paddingBottom: '0.4rem', display: 'inline-block' }}>【当クラブの安心の約束】</h3>
+            <p style={{ lineHeight: '1.8', color: 'var(--text-main)' }}>
+              特定の商品や金融サービスの強引な勧誘、高額セミナーの販売などは一切行いません。投資初心者の方が知識を付け、安全に第一歩を踏み出せるよう、中立な立場から分かりやすく解説いたします。
+            </p>
+          </div>
+
+          {/* 講座内容（当日の流れ相当） */}
+          <div className="glass-card" style={{ padding: '2rem', borderRadius: '16px', background: 'var(--bg-warm)', border: '1px solid rgba(0,0,0,0.06)' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <BookOpen size={20} color="var(--primary)" /> 講座内容
+            </h3>
+            <ol style={{ paddingLeft: '1.2rem', color: 'var(--text-main)', fontSize: '1rem', lineHeight: '2', margin: 0, fontWeight: '600' }}>
+              <li>自己紹介</li>
+              <li>NISAとは？</li>
+              <li>貯金よりも安全？</li>
+              <li>何にどのように投資したら良い？</li>
+              <li>投資と回収のシミュレーション</li>
+              <li>感想の共有</li>
+            </ol>
+          </div>
+
+          {/* 4. こんな方におすすめ */}
+          <div className="glass-card" style={{ padding: '2rem', borderRadius: '16px', background: 'var(--bg-warm)', border: '1px solid rgba(0,0,0,0.06)', marginTop: '0.5rem' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <Target size={20} color="var(--primary)" /> こんな方におすすめ
+            </h2>
+            <ul style={{ listStyleType: 'none', paddingLeft: 0, color: 'var(--text-main)', fontSize: '1rem', lineHeight: '2', margin: 0, fontWeight: '600' }}>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> 投資で失敗したことがある方</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> NISAについて知りたい方</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> 資産運用を考えている方</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={18} color="var(--primary)" /> これから投資を始める方</li>
+            </ul>
+          </div>
         </div>
       </section>
 
