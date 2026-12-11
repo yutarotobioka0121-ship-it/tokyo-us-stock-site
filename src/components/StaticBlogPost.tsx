@@ -95,7 +95,7 @@ export default function StaticBlogPost({
                 padding: "0.3rem 0.8rem",
                 borderRadius: "20px",
                 fontSize: "0.85rem",
-                color: "var(--text-muted)",
+                color: "var(--text-subtle)",
                 marginBottom: "1rem",
                 border: "1px solid rgba(0,0,0,0.06)",
               }}
@@ -176,7 +176,7 @@ export default function StaticBlogPost({
                 borderLeft: "4px solid #3498db",
                 borderRadius: "12px",
                 fontSize: "0.85rem",
-                color: "#566573",
+                color: "var(--text-subtle)",
                 lineHeight: "1.8",
               }}
             >

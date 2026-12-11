@@ -109,7 +109,7 @@ export default function UsStockScreeningGuidePage() {
         knowledgeTitle="株式投資の基本"
         knowledgeDesc="株式投資の基礎知識やリスク管理法、長期投資で失敗しない考え方をわかりやすく解説しています。"
         extraDisclaimer={
-          <div style={{ marginTop: "2.5rem", padding: "1.5rem", background: "#f8f9fa", fontSize: "0.85rem", color: "#666", borderRadius: "8px", border: "1px solid #e9ecef" }}>
+          <div style={{ marginTop: "2.5rem", padding: "1.5rem", background: "#f8f9fa", fontSize: "0.85rem", color: "var(--text-subtle)", borderRadius: "8px", border: "1px solid #e9ecef" }}>
             <strong>【免責事項】</strong><br />
             本記事における「米国株 スクリーニング」に関する解説および条件設定例は、情報提供ならびに学習ツールとしての利用のみを目的としており、特定の銘柄への投資を勧誘・推奨するものではありません。株式投資には価格変動リスクや為替リスク等の様々なリスクが伴い、元本割れが生じる可能性があります。米国株 スクリーニングツールで抽出された銘柄に投資される際は、ご自身の責任と判断において最終決定を行っていただきますようお願いいたします。当サイトおよび運営者は、本記事の情報に基づいて被ったいかなる損害についても一切の責任を負いかねます。
           </div>

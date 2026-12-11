@@ -115,7 +115,7 @@ export default function BlogPreviewSection({ posts }: { posts: Post[] }) {
                     }}
                   >
                     {post.date && (
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--text-muted)", fontSize: "0.78rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--text-subtle)", fontSize: "0.78rem" }}>
                         <Calendar size={12} />
                         <span>
                           {new Date(post.date).toLocaleDateString("ja-JP", {

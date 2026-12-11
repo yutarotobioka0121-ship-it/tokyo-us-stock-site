@@ -7,8 +7,9 @@
   --accent: #E67E22;
   --bg-warm: #FEF9E7;
   --bg-white: #FFFFFF;
-  --text-main: #2C3E50;
-  --text-muted: #7B7D7D;
+  --text-main: #1a1a1a;
+  --text-muted: #1a1a1a;
+  --text-subtle: #4a4a4a;
   --text-white: #FFFFFF;
   --glass-bg: rgba(255, 255, 255, 0.8);
   --glass-border: rgba(176, 58, 46, 0.1);
@@ -205,7 +206,7 @@ button {
 .logo-sub {
   font-size: 0.6rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-subtle);
   margin-top: 2px;
 }
 
@@ -906,7 +907,7 @@ button {
 
 .form-helper {
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text-subtle);
   margin-top: 1.5rem;
   text-align: center;
   line-height: 1.6;
@@ -1009,7 +1010,7 @@ button {
 
 .badge-full {
   background: #f0f0f0;
-  color: #999;
+  color: var(--text-subtle);
 }
 
 .badge-type {
@@ -1103,7 +1104,7 @@ button {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text-subtle);
   margin-bottom: 1rem;
   font-weight: 600;
 }
@@ -1151,7 +1152,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  color: var(--text-muted);
+  color: var(--text-subtle);
   font-weight: 600;
   margin-bottom: 1.5rem;
 }
@@ -1263,7 +1264,7 @@ button {
 .notion-caption {
   text-align: center;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: var(--text-subtle);
   margin-top: 1rem;
 }
 
@@ -1697,7 +1698,7 @@ button {
 }
 
 .footer-social .social-icon-link {
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.05);
   padding: 0.6rem;
   border-radius: 50%;

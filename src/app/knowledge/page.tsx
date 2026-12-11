@@ -41,6 +41,14 @@ export default function KnowledgePage() {
     mainEntity: [
       {
         '@type': 'Question',
+        name: '米国株の始め方がわかりません。何から始めればいいですか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。',
+        },
+      },
+      {
+        '@type': 'Question',
         name: '米国株はいくらから始められますか？',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -52,7 +60,7 @@ export default function KnowledgePage() {
         name: '米国株と日本株どちらがおすすめですか？',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '長期投資を目的とする初心者には、過去100年以上成長し続けているS&P500への分散投資がおすすめです。日本株は身近な企業に投資しやすいメリットがありますが、長期リターンの実績では米国株が上回る傾向があります。',
+          text: '長期投資を目的とする初心者には、過去100年以上成長し続けているS&P500への分散投資（米国株インデックス）がおすすめです。日本株は日本語で情報収集しやすく身近な企業に投資しやすいメリットがありますが、米国株と比べると長期リターンの実績は低い傾向があります。どちらか一方ではなく、両方に分散することも選択肢です。',
         },
       },
       {
@@ -60,39 +68,7 @@ export default function KnowledgePage() {
         name: '米国株の税金はどうなりますか？',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '特定口座（源泉徴収あり）では譲渡益・配当に約20.315%が課税されます。新NISA口座で購入した場合は税金がゼロです。米国配当には現地で10%課税されますが、確定申告で外国税額控除を申請することで取り戻せます。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'NISAで米国株に投資できますか？',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'はい、新NISAのつみたて投資枠（年間120万円）と成長投資枠（年間240万円）の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '初心者におすすめの米国株・投資方法は？',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '初心者にはS&P500連動インデックスファンドへの積立投資が最もおすすめです。eMAXIS Slim 米国株式（S&P500）を新NISAのつみたて投資枠で毎月積立購入するだけで、米国優良企業500社に自動的に分散投資できます。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '米国株の始め方がわかりません。何から始めればいいですか？',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '初心者に米国株のおすすめ銘柄・商品を教えてください',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '投資初心者には、米国の優良企業500社に分散投資できる「S&P500連動インデックスファンド」が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で購入すれば利益に対する税金が永久にゼロになります。',
+          text: '特定口座（源泉徴収あり）で購入した場合、譲渡益・配当に対して約20.315%の税金が自動的に差し引かれます。新NISA口座で購入した場合は税金がゼロになります。米国株の配当には米国側で10%の現地課税がかかりますが、確定申告で「外国税額控除」を申請することで取り戻せる場合があります。詳しくは米国株の税金を詳しく解説をご覧ください。',
         },
       },
       {
@@ -100,7 +76,15 @@ export default function KnowledgePage() {
         name: 'NISAで米国株・S&P500に投資できますか？',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。',
+          text: 'はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できるため、長期の米国株投資との相性は最高です。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '初心者におすすめの米国株・投資方法は？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '初心者には個別株よりもS&P500連動インデックスファンドへの積立投資が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で毎月一定額を積立購入するだけで、米国の優良企業500社に自動的に分散投資できます。',
         },
       },
     ],
@@ -295,7 +279,7 @@ export default function KnowledgePage() {
                 <tr>
                   <td style={{ padding: '1rem', border: '1px solid #e5e7e9', fontWeight: 'bold', background: '#f9fafb' }}>情報収集</td>
                   <td style={{ padding: '1rem', border: '1px solid #e5e7e9' }}>△ 英語情報が多い</td>
-                  <td style={{ padding: '1rem', border: '1px solid #e5e7e9', color: '#4b5563', fontWeight: 'bold' }}>◎ 日本語で豊富</td>
+                  <td style={{ padding: '1rem', border: '1px solid #e5e7e9', color: 'var(--text-main)', fontWeight: 'bold' }}>◎ 日本語で豊富</td>
                 </tr>
                 <tr>
                   <td style={{ padding: '1rem', border: '1px solid #e5e7e9', fontWeight: 'bold', background: '#f9fafb' }}>為替リスク</td>
@@ -397,6 +381,15 @@ export default function KnowledgePage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '4rem' }}>
             <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: '0 0 0.8rem 0' }}>
+                Q. 米国株の始め方がわかりません。何から始めればいいですか？
+              </h3>
+              <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
+                A: 米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。
+              </p>
+            </div>
+
+            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: '0 0 0.8rem 0' }}>
                 Q. 米国株はいくらから始められますか？
               </h3>
               <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
@@ -421,10 +414,10 @@ export default function KnowledgePage() {
                 A: 特定口座（源泉徴収あり）で購入した場合、譲渡益・配当に対して約20.315%の税金が自動的に差し引かれます。新NISA口座で購入した場合は税金がゼロになります。米国株の配当には米国側で10%の現地課税がかかりますが、確定申告で「外国税額控除」を申請することで取り戻せる場合があります。詳しくは<Link href="/blog/us-stock-tax-complete-guide" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>米国株の税金を詳しく解説</Link>をご覧ください。
               </p>
             </div>
-            
+
             <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: '0 0 0.8rem 0' }}>
-                Q. NISAで米国株に投資できますか？
+                Q. NISAで米国株・S&P500に投資できますか？
               </h3>
               <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
                 A: はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できるため、長期の米国株投資との相性は最高です。
@@ -441,58 +434,6 @@ export default function KnowledgePage() {
             </div>
           </div>
 
-          {/* 見出し2: 米国株投資についてよくある質問（トップページより移行） */}
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.4rem, 4vw, 1.8rem)', fontWeight: '900', color: 'var(--primary-dark)', borderBottom: '3px solid var(--primary)', paddingBottom: '0.8rem', marginTop: '4.5rem', marginBottom: '2.5rem' }}>
-            米国株投資についてよくある質問
-          </h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '4rem' }}>
-            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
-                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
-                  米国株の始め方がわかりません。何から始めればいいですか？
-                </h3>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
-                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
-                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
-                  米国株投資の始め方は大きく3ステップです。①SBI証券・楽天証券などのネット証券で口座を開設する、②新NISA口座を設定する、③S&P500などのインデックスファンドを毎月一定額で積立購入する、という流れが初心者におすすめです。当クラブの少人数制セミナーで一つひとつ丁寧に解説しています。
-                </p>
-              </div>
-            </div>
-
-            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
-                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
-                  初心者に米国株のおすすめ銘柄・商品を教えてください
-                </h3>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
-                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
-                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
-                  投資初心者には、米国の優良企業500社に分散投資できる「S&P500連動インデックスファンド」が最もおすすめです。代表的な商品は「eMAXIS Slim 米国株式（S&P500）」で、新NISAのつみたて投資枠で購入すれば利益に対する税金が永久にゼロになります。
-                </p>
-              </div>
-            </div>
-
-            <div style={{ background: '#fdfefe', border: '1px solid #e5e7e9', borderRadius: '14px', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.8rem' }}>
-                <span style={{ background: 'var(--primary)', color: 'white', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, marginTop: '0.15rem' }}>Q</span>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--primary-dark)', margin: 0, lineHeight: '1.6' }}>
-                  NISAで米国株・S&P500に投資できますか？
-                </h3>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px dashed rgba(0,0,0,0.08)' }}>
-                <span style={{ background: 'var(--bg-warm)', color: 'var(--primary)', fontWeight: '900', fontSize: '0.8rem', borderRadius: '6px', padding: '0.2rem 0.55rem', flexShrink: 0, border: '1px solid rgba(176,58,46,0.2)', marginTop: '0.15rem' }}>A</span>
-                <p style={{ fontSize: '1.05rem', lineHeight: '1.8', margin: 0, color: 'var(--text-main)' }}>
-                  はい、新NISAの「つみたて投資枠（年間120万円）」と「成長投資枠（年間240万円）」の両方で米国株・S&P500連動ファンドを購入できます。合計年間360万円・生涯1,800万円まで非課税で運用できます。
-                </p>
-              </div>
-            </div>
-          </div>
-
           
           {/* CTA セミナー案内 (C2対応) */}
           <div className="glass-card" style={{ marginTop: '2rem', marginBottom: '2rem', padding: '1.5rem', background: 'var(--bg-white)', borderRadius: '12px', border: '2px solid var(--primary)' }}>
@@ -505,7 +446,7 @@ export default function KnowledgePage() {
           </div>
 
           {/* 免責事項 */}
-          <div style={{ background: 'var(--bg-light)', padding: '1.5rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.7', border: '1px solid #e5e7e9' }}>
+          <div style={{ background: 'var(--bg-light)', padding: '1.5rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--text-subtle)', lineHeight: '1.7', border: '1px solid #e5e7e9' }}>
             ※ 本ページの内容は一般的な情報提供および学習を目的としており、特定の金融商品への投資を勧誘・推奨するものではありません。金融商品は市場動向により価格が変動し、元本割れのリスクが伴います。最終的な投資判断は、必ずご自身の自己責任のもとで行ってください。
           </div>
 
